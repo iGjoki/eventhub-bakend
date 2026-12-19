@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "EventHub_API_Tests",
+    "schema": "https://https://getpostman.com"
+  },
+  "item": [
+    {
+      "name": "Create Event (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Django 5 API Workshop\",\n  \"description\": \"Hands-on REST API session\",\n  \"category\": 1,\n  \"organizer\": 1,\n  \"price\": \"45.00\",\n  \"max_capacity\": 50,\n  \"event_date\": \"2027-01-15\",\n  \"is_active\": true\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "events",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Events (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "events",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Event (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": \"39.00\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/5/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "events",
+            "5",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Invalid Event Payload (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Missing Date Event\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "events",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Missing Event (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/99999/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "events",
+            "99999",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Event (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/5/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "events",
+            "5",
+            ""
+          ]
+        }
+      }
+    }
+  ]
+}
