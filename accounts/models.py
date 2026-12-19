@@ -25,7 +25,7 @@ class CustomUserManager(BaseUserManager):
 
 
 class CustomUser(AbstractUser):
-    USERNAME_FIELD = 'email'
+    username = None
     email = models.EmailField(unique=True)
 
     USERNAME_FIELD = 'email'
